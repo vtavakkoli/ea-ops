@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e . PyYAML==6.0.2 pytest
-      - run: python -m pytest tests/test_matched_research.py
+      - run: python -m pytest tests/test_matched_research.py tests/test_exchange.py
       - run: python -m benchmarks.matched_evaluation --smoke --output /tmp/eaops-smoke
       - uses: actions/upload-artifact@v4
         if: always()
