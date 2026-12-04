@@ -1,0 +1,28 @@
+name: Matched research smoke
+on:
+  pull_request:
+    paths:
+      - 'benchmarks/**'
+      - 'src/**'
+      - 'tests/**'
+      - '.github/workflows/matched-research-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e . PyYAML==6.0.2 pytest
+      - run: python -m pytest tests/test_matched_research.py
+      - run: python -m benchmarks.matched_evaluation --smoke --output /tmp/eaops-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matched-smoke
+          path: /tmp/eaops-smoke
