@@ -1,4 +1,4 @@
-# Matched research protocol
+# EA-Ops 0.4.0 matched research protocol
 
 Run from a clean checkout on a dedicated Linux host, with one Python environment and no competing jobs:
 ```sh

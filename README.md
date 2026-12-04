@@ -266,9 +266,9 @@ Fault injection and ground-truth generation are deliberately separated from the 
 
 See [benchmarks/README.md](benchmarks/README.md) for the methodology, metrics, cloud-runner limitations, and local reproduction commands.
 
-## IEEE Access revision candidate
+## EA-Ops 0.4.0 research evaluation
 
-The 0.3.0 revision candidate adds indexed report aggregation, adjacency-based structural impact, typed/directional/depth-bounded queries, and semantic snapshot differences. [Impact policy](docs/impact-policy.md) defines the heuristics and their limits. [Revision evidence](research/revision/README.md) separates the original hosted experiment from the new local measurements.
+EA-Ops 0.4.0 includes indexed report aggregation, adjacency-based structural impact, typed/directional/depth-bounded queries, and semantic snapshot differences. [Impact policy](docs/impact-policy.md) defines the heuristics and their limits. [Revision evidence](research/revision/README.md) documents historical measurements. The [matched research protocol](research/matched/README.md) provides the new one-host evaluation; its results are not yet established.
 
 Eight injected checks over 30 seeded topology variants are exact-match regression tests, not real-world detection accuracy. Graph oracle agreement establishes implementation correctness under a declared policy. EA-Ops validates explicit relationship compatibility; it does not compute ArchiMate derivations or establish full standards conformance or organizational governance effectiveness.
 

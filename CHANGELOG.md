@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.3.0 - revision candidate
+## 0.4.0
+
+- Add the matched research protocol, heterogeneous benchmark models and synthetic impact ground truth.
+- Add the ArchiMate semantic exchange importer, independent matrix audit, OPA regression baseline and Git workflow experiment.
+- Add smoke tests for the new research harness.
 
 - Normalize Access aliases/case and the legacy access property consistently with the portal.
 - Cite the existing preprint DOI and clarify the planned City of Vienna evaluation.
