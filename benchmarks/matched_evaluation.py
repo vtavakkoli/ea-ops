@@ -83,8 +83,6 @@ def main():
     if a.repetitions<1 or a.warmups<0 or a.fault_seeds<1:
         p.error("invalid repetitions")
     source_status=git("-c","core.filemode=false","status","--porcelain","--untracked-files=no")
-    if source_status:
-        print("Warning: tracked source changes present; recording provenance and continuing.",flush=True)
     a.output.mkdir(parents=True,exist_ok=False)
     env=collect()
     env.update(source_was_modified=bool(source_status),tracked_source_status=source_status,commit=git("rev-parse","HEAD"),python_version=platform.python_version(),

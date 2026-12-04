@@ -26,8 +26,6 @@ def main():
     if eaops.__version__ != "0.4.0" or version("ea-ops") != eaops.__version__:
         raise SystemExit("expected EA-Ops 0.4.0; rebuild the image")
     source_status=subprocess.check_output(["git","-c","core.filemode=false","status","--porcelain","--untracked-files=no"],text=True).strip()
-    if source_status:
-        print("Warning: tracked source changes present; recording provenance and continuing.",flush=True)
     stamp=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     root=(args.output_root/f"eaops-040-{args.mode}-{stamp}").resolve()
     root.mkdir(parents=True,exist_ok=False)
