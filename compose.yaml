@@ -1,0 +1,16 @@
+services:
+  research:
+    build:
+      context: .
+    image: ea-ops-research:0.4.0
+    init: true
+    working_dir: /workspace
+    environment:
+      XDG_CACHE_HOME: /cache
+    volumes:
+      - .:/workspace:ro
+      - ./research-results:/results
+      - ./research-inputs:/inputs:ro
+      - matrix-cache:/cache
+volumes:
+  matrix-cache:

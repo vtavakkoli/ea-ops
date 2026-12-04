@@ -258,20 +258,14 @@ Apache License 2.0. See [LICENSE](LICENSE).
 
 ## Research evaluation and reproducibility
 
-EA-Ops includes a publication-oriented benchmark harness under [`benchmarks/`](benchmarks/). It evaluates validation accuracy, controlled fault detection, graph-impact analysis, runtime, peak memory, report generation, and portal generation over deterministic synthetic architectures from **100 to 100,000 objects**.
+EA-Ops 0.4.0 includes a reproducible research suite for deterministic validation, heterogeneous architecture scalability, dependency analysis, policy comparisons and Git-based review.
 
-The canonical experiment is [`.github/workflows/research-evaluation.yml`](.github/workflows/research-evaluation.yml). Run it manually with **Actions → IEEE Research Evaluation → Run workflow**, or push a tag matching `research-*`. The workflow stores raw CSV measurements, runner metadata, publication-ready summary tables, and PDF figures as GitHub Actions artifacts. A `research-*` tag also attaches the reproducibility bundle to the corresponding GitHub Release.
+```sh
+docker compose build research
+docker compose run --rm research smoke
+docker compose run --rm research full
+```
 
-Fault injection and ground-truth generation are deliberately separated from the EA-Ops validator implementation. Generated models and raw results are not committed; they are deterministically regenerated from documented seeds.
+The full protocol measures five model sizes and two graph families on a single host. Results, logs and provenance are exported as ZIP bundles. See the [research protocol](research/matched/README.md) and [evaluation scope](research/matched/evaluation-scope.md) for methodology and limitations. The [historical observations](research/revision/README.md) retain their original provenance. Research workflows also support archived experiment reproduction.
 
-See [benchmarks/README.md](benchmarks/README.md) for the methodology, metrics, cloud-runner limitations, and local reproduction commands.
-
-## EA-Ops 0.4.0 research evaluation
-
-EA-Ops 0.4.0 includes indexed report aggregation, adjacency-based structural impact, typed/directional/depth-bounded queries, and semantic snapshot differences. [Impact policy](docs/impact-policy.md) defines the heuristics and their limits. [Revision evidence](research/revision/README.md) documents historical measurements. The [matched research protocol](research/matched/README.md) provides the new one-host evaluation; its results are not yet established.
-
-Eight injected checks over 30 seeded topology variants are exact-match regression tests, not real-world detection accuracy. Graph oracle agreement establishes implementation correctness under a declared policy. EA-Ops validates explicit relationship compatibility; it does not compute ArchiMate derivations or establish full standards conformance or organizational governance effectiveness.
-
-## Preprint and planned organizational evaluation
-
-The associated preprint is available under DOI [10.48550/arXiv.2609.30593](https://doi.org/10.48550/arXiv.2609.30593). EA-Ops is an initial open-source contribution with reproducible implementation and benchmark evidence. An evaluation by the City of Vienna, Wien Digital (MA 01), is planned as future work; no completed municipal evaluation is claimed.
+The associated preprint is available at [arXiv:2609.30593](https://doi.org/10.48550/arXiv.2609.30593). EA-Ops validates explicit architecture facts and configured policies; it does not claim complete standards conformance or organizational governance effectiveness.

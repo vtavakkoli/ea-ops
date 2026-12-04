@@ -1,4 +1,4 @@
-# IEEE Access revision evidence
+# Historical research observations
 
 EA-Ops is an initial open-source engineering contribution, accompanied by a preprint with DOI [10.48550/arXiv.2609.30593](https://doi.org/10.48550/arXiv.2609.30593). The present evaluation covers the implementation and reproducible benchmarks; organizational testing is planned as future work.
 
@@ -28,13 +28,9 @@ python -m benchmarks.publication_assets --original research/original/raw \
 
 Original fault trials use seeds 1–30. Random topology varies; mutation fixtures/sites and detector expectations remain fixed. Report eight checks across 30 topology variants, not 240 independent real-world defects. Undirected oracle agreement checks connected-component implementation; typed oracle agreement checks the declared policy, not business-impact validity.
 
-## Scope and planned evaluation
+## Scope and preservation
 
-An evaluation by the City of Vienna, Wien Digital (Municipal Department 01, MA 01), is planned. It has not yet been performed and is future work, rather than a prerequisite imposed on the bounded implementation and benchmark claims in this initial article. Author Vahid Tavakkoli serves as a Senior Enterprise Architect in that department; this provides professional context and is not a substitute for independent evaluation.
-
-The existing arXiv preprint DOI is **10.48550/arXiv.2609.30593**. Source, data and workflow provenance are public and pinned to exact commits/run IDs. A separate DOI for a versioned software/data deposit is a distinct preservation option; the preprint DOI must not be mislabeled as archiving the software. `ARCHIVAL.md` explains this response to the reviewer's preservation request.
-
-The manuscript and reviewer response retain the distinction between a planned City evaluation and completed technical experiments. No participant results, production deployment, or measured municipal benefit are claimed. The supplied practitioner protocol and empty template support the future evaluation.
+The archived experiments evaluate implementation behavior, not organizational adoption. No production deployment or practitioner study is claimed. The associated preprint DOI identifies the article; a separate software/data deposit would provide versioned archival preservation. See [preservation notes](ARCHIVAL.md).
 
 ## Observed revision outcome
 

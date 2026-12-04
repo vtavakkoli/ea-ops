@@ -38,4 +38,4 @@ python benchmarks/evaluate_accuracy.py --root generated/faults/missing_owner --o
 python benchmarks/aggregate.py --input results/raw --output results
 ```
 
-For the canonical research artifact, use **Actions → IEEE Research Evaluation → Run workflow** or create a tag matching `research-*`. The workflow uploads raw CSVs, environment JSON, summary tables and PDF figures. Research tags additionally attach the complete result bundle to a GitHub Release.
+For the canonical research artifact, use **Actions → EA-Ops Research Evaluation → Run workflow** or create a tag matching `research-*`. The workflow uploads raw CSVs, environment JSON, summary tables and PDF figures. Research tags additionally attach the complete result bundle to a GitHub Release.

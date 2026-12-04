@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 import platform
 import statistics
+import resource
+import shutil
+import sys
 import subprocess
 import tempfile
 import time
@@ -49,7 +52,9 @@ def run(root,output,reps,warmups,seed):
         with tempfile.TemporaryDirectory() as tmp:
             _,row["report_loaded_including_revalidation_s"]=timed(lambda:render_report(repo,Path(tmp)/"report.md"))
             _,row["portal_loaded_including_revalidation_s"]=timed(lambda:render_portal(repo,Path(tmp)/"site"))
+        row["process_peak_rss_mib"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024*1024 if sys.platform=="darwin" else 1024)
         if i>=0:
+            print(f"{root.name}: repetition {i+1}/{reps}, gate {row['gate_s']:.3f}s",flush=True)
             rows.append(row)
             with output.open("w",newline="",encoding="utf-8") as f:
                 w=csv.DictWriter(f,fieldnames=list(row)); w.writeheader(); w.writerows(rows)
@@ -71,12 +76,13 @@ def main():
     p.add_argument("--warmups",type=int,default=3)
     p.add_argument("--fault-seeds",type=int,default=30)
     p.add_argument("--smoke",action="store_true")
+    p.add_argument("--fault-output",type=Path,help="Preserve generated fault fixtures for external baselines")
     a=p.parse_args()
     if a.smoke:
         a.sizes=[100]; a.repetitions=2; a.warmups=1; a.fault_seeds=2
     if a.repetitions<1 or a.warmups<0 or a.fault_seeds<1:
         p.error("invalid repetitions")
-    if git("status","--porcelain","--untracked-files=no"):
+    if git("-c","core.filemode=false","status","--porcelain","--untracked-files=no"):
         raise SystemExit("commit tracked changes before running")
     a.output.mkdir(parents=True,exist_ok=False)
     env=collect()
@@ -95,8 +101,11 @@ def main():
         dump(a.output/"regression.json",{"rows":rows,"totals":totals})
         if totals["exact_matches"]!=totals["trials"]:
             raise RuntimeError("regression mismatch")
+        if a.fault_output is not None:
+            shutil.copytree(tmp/"faults",a.fault_output)
         for size in a.sizes:
             for family in ("association","heterogeneous"):
+                print(f"Benchmark {family}: {size} objects",flush=True)
                 root=tmp/f"{family}-{size}"
                 if family=="association":
                     generate_repository(root,size,seed=42)

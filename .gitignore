@@ -13,3 +13,6 @@ reports/
 /results/summary/
 /results/figures/
 /results/environment*.json
+
+/research-results/
+/research-inputs/
