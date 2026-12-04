@@ -2,7 +2,7 @@
 
 ## Container workflow
 
-From a clean checkout, on a dedicated host with Docker Compose v2:
+On a dedicated host with Docker Compose v2:
 
 ```sh
 docker compose build research
@@ -11,6 +11,8 @@ docker compose run --rm research full
 ```
 
 The smoke run uses small models and two repetitions; the full run measures 300 repetitions across five sizes (100 to 100,000 objects) and two graph families, with three warmups per size and 240 injected regression cases. It also executes the OPA baseline, synthetic impact contracts, Git workflow measurements, the pinned Metroville scenarios and roadmap. Tests and measurements run sequentially in one container; no GPU is needed. Avoid competing workloads and record the Docker host's hardware and resource limits.
+
+Tracked source modifications do not block execution; the suite records their status and a patch for reproducibility. Review patches before sharing results, and use a clean checkout for final publication measurements when possible.
 
 Outputs and ZIP bundles are written to research-results/ on the host. Each stage has logs and status; partial bundles are saved if a stage fails. A failed stage causes a nonzero exit; optional inputs that were not supplied are explicitly recorded as not run. The matrix cache verifies downloaded bytes against the pinned Git blob identity. The first run and Metroville checkout require network access.
 

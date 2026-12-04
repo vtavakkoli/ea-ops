@@ -25,8 +25,9 @@ def main():
     args=parser.parse_args()
     if eaops.__version__ != "0.4.0" or version("ea-ops") != eaops.__version__:
         raise SystemExit("expected EA-Ops 0.4.0; rebuild the image")
-    if subprocess.check_output(["git","-c","core.filemode=false","status","--porcelain","--untracked-files=no"],text=True).strip():
-        raise SystemExit("commit or restore tracked source changes before evaluation")
+    source_status=subprocess.check_output(["git","-c","core.filemode=false","status","--porcelain","--untracked-files=no"],text=True).strip()
+    if source_status:
+        print("Warning: tracked source changes present; recording provenance and continuing.",flush=True)
     stamp=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     root=(args.output_root/f"eaops-040-{args.mode}-{stamp}").resolve()
     root.mkdir(parents=True,exist_ok=False)
@@ -51,13 +52,16 @@ def main():
     def skip(name,reason):
         status[name]={"state":"not_run","reason":reason};write_status()
     env=collect()
-    env.update(framework_version=eaops.__version__,framework_commit=subprocess.check_output(
+    env.update(source_was_modified=bool(source_status),tracked_source_status=source_status,framework_version=eaops.__version__,framework_commit=subprocess.check_output(
         ["git","rev-parse","HEAD"],text=True).strip(),mode=args.mode,
         example_commit=args.example_commit,opa=subprocess.check_output(["opa","version"],text=True))
     for filename in ("cpu.max","memory.max","cpuset.cpus.effective"):
         p=Path("/sys/fs/cgroup")/filename
         if p.exists():env[filename]=p.read_text().strip()
     (root/"suite-environment.json").write_text(json.dumps(env,indent=2)+"\n")
+    if source_status:
+        diff=subprocess.check_output(["git","-c","core.filemode=false","diff","--binary","HEAD","--"], stderr=subprocess.STDOUT)
+        (root/"tracked-source.patch").write_bytes(diff)
     try:
         # Tests and baseline setup are separate from performance measurements.
         step("tests",[PYTHON,"-m","pytest","-p","no:cacheprovider","tests","-q"])

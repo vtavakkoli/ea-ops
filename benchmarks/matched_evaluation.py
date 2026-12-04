@@ -82,14 +82,17 @@ def main():
         a.sizes=[100]; a.repetitions=2; a.warmups=1; a.fault_seeds=2
     if a.repetitions<1 or a.warmups<0 or a.fault_seeds<1:
         p.error("invalid repetitions")
-    if git("-c","core.filemode=false","status","--porcelain","--untracked-files=no"):
-        raise SystemExit("commit tracked changes before running")
+    source_status=git("-c","core.filemode=false","status","--porcelain","--untracked-files=no")
+    if source_status:
+        print("Warning: tracked source changes present; recording provenance and continuing.",flush=True)
     a.output.mkdir(parents=True,exist_ok=False)
     env=collect()
-    env.update(commit=git("rev-parse","HEAD"),python_version=platform.python_version(),
+    env.update(source_was_modified=bool(source_status),tracked_source_status=source_status,commit=git("rev-parse","HEAD"),python_version=platform.python_version(),
                pyyaml=yaml.__version__,repetitions=a.repetitions,warmups=a.warmups,
                sizes=a.sizes,fault_seeds=a.fault_seeds,smoke=a.smoke)
     dump(a.output/"environment.json",env)
+    if source_status:
+        (a.output/"tracked-source.patch").write_bytes(subprocess.check_output(["git","-c","core.filemode=false","diff","--binary","HEAD","--"]))
     dump(a.output/"impact-truth.json",impact_truth())
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
