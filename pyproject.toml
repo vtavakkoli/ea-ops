@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 authors = [{name = "Vahid Tavakkoli"}]
-dependencies = ["PyYAML>=6.0"]
+dependencies = ["PyYAML>=6.0", "defusedxml>=0.7.1,<1"]
 keywords = ["enterprise-architecture", "architecture-as-code", "archimate", "governance", "gitops"]
 classifiers = [
   "Development Status :: 3 - Alpha",
