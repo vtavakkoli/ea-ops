@@ -9,7 +9,7 @@ description = "Git-native Enterprise Architecture Operations: model, validate, r
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
-authors = [{name = "Vahid Tavakkoli"}]
+authors = [{name = "Vahid Tavakkoli"}, {name = "Kabeh Mohsenzadegan"}]
 dependencies = ["PyYAML>=6.0", "defusedxml>=0.7.1,<1"]
 keywords = ["enterprise-architecture", "architecture-as-code", "archimate", "governance", "gitops"]
 classifiers = [
@@ -23,7 +23,8 @@ classifiers = [
 eaops = "eaops.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/vtavakkoli/ea-ops"
+Homepage = "https://vtavakkoli.github.io/ea-ops/"
+"Software archive" = "https://doi.org/10.5281/zenodo.24871712"
 Repository = "https://github.com/vtavakkoli/ea-ops"
 Issues = "https://github.com/vtavakkoli/ea-ops/issues"
 

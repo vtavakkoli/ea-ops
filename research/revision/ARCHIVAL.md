@@ -1,3 +1,3 @@
 # Research artifact preservation
 
-The preprint DOI 10.48550/arXiv.2609.30593 identifies the article, not a software archive. Exact source commits, workflow IDs and raw observations are retained. A versioned software and dataset deposit remains a separate preservation step. No separate software DOI or completed organizational evaluation is claimed.
+The preprint DOI [10.48550/arXiv.2609.30593](https://doi.org/10.48550/arXiv.2609.30593) identifies the article. The [EA-Ops v0.4.0 source release](https://github.com/vtavakkoli/ea-ops/releases/tag/v0.4.0) has a separate software DOI [10.5281/zenodo.24871712](https://doi.org/10.5281/zenodo.24871712) and all-versions DOI [10.5281/zenodo.24871711](https://doi.org/10.5281/zenodo.24871711). Historical observations retain their own source commits and workflow IDs; they are not relabeled as observations from the archived release. No separate result-bundle DOI or completed organizational evaluation is claimed.

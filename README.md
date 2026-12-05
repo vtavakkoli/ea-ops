@@ -2,6 +2,10 @@
 
 # EA-Ops
 
+[![DOI](https://zenodo.org/badge/github/1365979902.svg)](https://doi.org/10.5281/zenodo.24871711)
+
+[![Release](https://img.shields.io/github/v/release/vtavakkoli/ea-ops)](https://github.com/vtavakkoli/ea-ops/releases/tag/v0.4.0)
+
 **Git-native enterprise architecture repository validation — model, validate, review, and publish architecture as code.**
 
 EA-Ops brings the operating model of modern engineering to Enterprise Architecture. Architecture facts live in Git as simple YAML objects and relationships. Deterministic rules validate the model. Pull requests become architecture change requests. `main` represents the approved architecture. The same source generates an interactive architecture portal and architecture-quality report.
@@ -293,3 +297,13 @@ Open the resulting `report.html` or import `report.json` into the browser tools.
 The full protocol measures five model sizes and two graph families on a single host. Results, logs and provenance are exported as ZIP bundles. See the [research protocol](research/matched/README.md) and [evaluation scope](research/matched/evaluation-scope.md) for methodology and limitations. The [historical observations](research/revision/README.md) retain their original provenance. Research workflows also support archived experiment reproduction.
 
 The associated preprint is available at [arXiv:2609.30593](https://doi.org/10.48550/arXiv.2609.30593). EA-Ops validates explicit architecture facts and configured policies; it does not claim complete standards conformance or organizational governance effectiveness.
+
+## Software development and citation
+
+EA-Ops software development: **Vahid Tavakkoli** and **Kabeh Mohsenzadegan**.
+
+- [Version 0.4.0 software archive](https://doi.org/10.5281/zenodo.24871712) — DOI `10.5281/zenodo.24871712`.
+- [Software collection (all versions)](https://doi.org/10.5281/zenodo.24871711) — DOI `10.5281/zenodo.24871711`.
+- [GitHub release v0.4.0](https://github.com/vtavakkoli/ea-ops/releases/tag/v0.4.0).
+
+Use the version-specific DOI when citing the archived software. See [CITATION.cff](CITATION.cff) for project citation metadata. The existing Zenodo record may need its creator metadata updated separately to reflect both software developers. The article DOI identifies the preprint, not the software archive. Research result bundles are separate artifacts.

@@ -6,7 +6,10 @@ type: software
 authors:
 - family-names: Tavakkoli
   given-names: Vahid
+- family-names: Mohsenzadegan
+  given-names: Kabeh
 version: 0.4.0
+doi: 10.5281/zenodo.24871712
 license: Apache-2.0
 repository-code: https://github.com/vtavakkoli/ea-ops
 url: https://vtavakkoli.github.io/ea-ops/
