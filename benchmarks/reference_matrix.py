@@ -85,6 +85,7 @@ def compare(raw,root):
                 "implementation_only_triples":sorted(actual-reference),"reference_only_triples":sorted(reference-actual)}
     return {"reference":URL,"reference_sha256":hashlib.sha256(raw).hexdigest(),
             "reference_status":"independent published draft representation of Appendix B.5; not the normative original",
+            "reference_attribution":"Kalin Maldzhanski / Linked.Archi, ArchiMate 3.2 Relationship Tables, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); adapted to comparison triples",
             "tested_element_types":common,"excluded_implementation_types":sorted(names-set(common)),
             "excluded_reference_types":sorted(set(cols)-set(common)),
             "triple_universe":universe,"against_direct":score(direct),"against_direct_or_derived":score(all_allowed),
@@ -98,6 +99,7 @@ def main():
     raw=a.html.read_bytes() if a.html else download(URL)
     report=compare(raw,a.root)
     a.output.parent.mkdir(parents=True,exist_ok=True)
+    a.output.with_suffix(".source.html").write_bytes(raw)
     a.output.write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({k:v for k,v in report.items() if not k.startswith("against_")},indent=2))
     for label in ("against_direct","against_direct_or_derived"):

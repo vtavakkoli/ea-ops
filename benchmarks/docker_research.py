@@ -17,6 +17,10 @@ PYTHON=sys.executable
 EXAMPLE_COMMIT="d7c09e867577e6aa41fb288c25a5c076c740886a"
 
 def main():
+    if len(sys.argv)>1 and sys.argv[1] in ("supplement","supplement-smoke"):
+        from benchmarks.supplement import main as supplement
+        args=sys.argv[2:]+(["--smoke"] if sys.argv[1]=="supplement-smoke" else [])
+        return supplement(args)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["smoke","full"],nargs="?",default="full")
     parser.add_argument("--output-root",type=Path,default=Path("/results"))

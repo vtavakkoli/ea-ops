@@ -256,6 +256,19 @@ EA-Ops is an **alpha reference implementation**. The built-in profile checks rel
 Apache License 2.0. See [LICENSE](LICENSE).
 
 
+## Architecture conversion and reports
+
+Use the [browser-based converter](https://vtavakkoli.github.io/ea-ops/tools.html) for ArchiMate Open Exchange XML or paired CSV catalogs. Preview element and relationship counts, missing references, duplicate IDs and configured relationship compatibility. Download a repository ZIP containing JSON-compatible YAML, a JSON report, or print a PDF. Files are processed locally in the browser, never uploaded. The converter is a preview, not a substitute for CLI validation or lossless diagram exchange.
+
+For an offline portal:
+
+```sh
+eaops build . --output site
+eaops tools . --output site/tools.html
+```
+
+Open `site/tools.html`. The same page can display the `report.json` from supplemental research results.
+
 ## Research evaluation and reproducibility
 
 EA-Ops 0.4.0 includes a reproducible research suite for deterministic validation, heterogeneous architecture scalability, dependency analysis, policy comparisons and Git-based review.
@@ -265,6 +278,15 @@ docker compose build research
 docker compose run --rm research smoke
 docker compose run --rm research full
 ```
+
+For interoperability and paired legacy experiments without repeating the full evaluation:
+
+```sh
+docker compose run --rm research supplement-smoke
+docker compose run --rm research supplement
+```
+
+Open the resulting `report.html` or import `report.json` into the browser tools. The public model inputs are pinned, the separate relationship reference is explicitly a third-party draft, and optional official-reference CSV remains separately supported. The same-host legacy comparison defaults to 100, 1,000 and 10,000 objects, 30 measured pairs and bounded timeouts. [Supplemental protocol](research/matched/supplement.md).
 
 The full protocol measures five model sizes and two graph families on a single host. Results, logs and provenance are exported as ZIP bundles. See the [research protocol](research/matched/README.md) and [evaluation scope](research/matched/evaluation-scope.md) for methodology and limitations. The [historical observations](research/revision/README.md) retain their original provenance. Research workflows also support archived experiment reproduction.
 
