@@ -71,6 +71,7 @@ function parseXml(raw){
   else {r.source=e.getAttribute('source')||'';r.target=e.getAttribute('target')||'';}
   const description=label(e,'documentation');if(description)r.description=description;
   const p=props(e);if(kind==='relationship'&&attr(e,'accessType'))p.accessType=attr(e,'accessType').toLowerCase();
+  if(kind==='element'&&['AndJunction','OrJunction'].includes(r.type)){const original=r.type;r.type='Junction';p.junctionType=original==='AndJunction'?'and':'or';notes.push(['Info',id,original+' normalized to Junction ('+p.junctionType+')']);}
   if(Object.keys(p).length)r.properties=p;
   out.push(r);
  }
@@ -91,7 +92,7 @@ function parseCsv(text){
 }
 function fromCsv(obj,rel){
  const convert=(raw,edge)=>{if(!raw)return [];const data=parseCsv(raw),required=edge?['id','type','source','target']:['id','type','name'];if(required.some(k=>!data.headers.includes(k)))throw Error('Missing CSV columns: '+required.filter(k=>!data.headers.includes(k)).join(', '));
- return data.rows.map(o=>{const r=Object.fromEntries(required.map(k=>[k,o[k].trim()]));if(o.description)r.description=o.description;const p={};for(const k of ['owner','lifecycle','criticality','classification','accessType']){if(o[k.toLowerCase()])p[k]=o[k.toLowerCase()];}if(Object.keys(p).length)r.properties=p;return r;});};
+ return data.rows.map(o=>{const r=Object.fromEntries(required.map(k=>[k,o[k].trim()]));if(o.description)r.description=o.description;const p={};for(const k of ['owner','lifecycle','criticality','classification','accessType','junctionType']){if(o[k.toLowerCase()])p[k]=o[k.toLowerCase()];}if(!edge&&['AndJunction','OrJunction'].includes(r.type)){p.junctionType=r.type==='AndJunction'?'and':'or';r.type='Junction';}if(Object.keys(p).length)r.properties=p;return r;});};
  return {name:'Imported CSV architecture',model:convert(obj,false),relationships:convert(rel,true),notes:[],omittedViews:0,omittedOrganizations:0,propertyDefinitions:{}};
 }
 function audit(data){
@@ -110,7 +111,7 @@ function audit(data){
   if(s&&t&&Object.keys(profile.matrix).length&&!(profile.matrix[s+'|'+t]||[]).includes(r.type))add('Error',r.id,'Relationship type not permitted by loaded matrix: '+s+' → '+t);
  }
  const errors=issues.filter(x=>x[0]==='Error').length,warnings=issues.filter(x=>x[0]==='Warning').length;
- return {model:data.name,profile:profile.profile,matrix_blob:profile.matrixBlob,objects:data.model.length,relationships:data.relationships.length,errors,warnings,element_types:types,relationship_types:relations,omitted_views:data.omittedViews,omitted_organizations:data.omittedOrganizations,property_definitions:data.propertyDefinitions,findings:issues,scope:'Preview of IDs, known types, endpoints and pinned matrix; no custom governance, junction or schema validation. Layout, view organization, multilingual alternatives and unsupported metadata are not imported.'};
+ return {model:data.name,profile:profile.profile,matrix_blob:profile.matrixBlob,objects:data.model.length,relationships:data.relationships.length,errors,warnings,element_types:types,relationship_types:relations,omitted_views:data.omittedViews,omitted_organizations:data.omittedOrganizations,property_definitions:data.propertyDefinitions,findings:issues,scope:'Preview of IDs, known types, endpoints and pinned matrix; no custom governance, junction or schema validation. And/Or junctions are normalized to Junction plus kind. Layout, view organization, multilingual alternatives and unsupported metadata are not imported.'};
 }
 async function read(id,optional=false){const f=$(id).files[0];if(!f&&optional)return '';if(!f)throw Error('Choose a file first.');if(f.size>maxBytes)throw Error('File exceeds the 20 MiB limit.');return await f.text();}
 function show(report,metrics,rows,scope,title){

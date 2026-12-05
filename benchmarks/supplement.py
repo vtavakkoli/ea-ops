@@ -28,7 +28,7 @@ def report(root,status,environment):
     add("Environment",[(k,environment.get(k)) for k in ("framework_version","commit","mode","cpu","memory_mb","platform","python","source_was_modified")])
     if (root/"public-models.json").exists():
         for model in json.loads((root/"public-models.json").read_text())["models"]:
-            add("Public model · "+model["model"],[(k,model[k]) for k in ("status","source_url","source_sha256","elements","relationships","elements_preserved","relationships_preserved","semantic_inventory_exact","views_not_imported","validation_errors_by_code","import_and_validation_seconds","error") if k in model])
+            add("Public model · "+model["model"],[(k,model[k]) for k in ("status","source_url","source_sha256","elements","relationships","elements_preserved","relationships_preserved","semantic_inventory_exact","normalized_junction_count","views_not_imported","validation_errors_by_code","import_and_validation_seconds","error") if k in model])
     if (root/"reference-matrix.json").exists():
         m=json.loads((root/"reference-matrix.json").read_text())
         add("Relationship reference",[(k,m[k]) for k in ("reference","reference_status","reference_sha256","triple_universe","excluded_implementation_types","excluded_reference_types")])

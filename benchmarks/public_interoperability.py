@@ -38,7 +38,13 @@ def evaluate(model, path, output):
     manifest=import_exchange(path,output)
     elapsed=time.perf_counter()-t
     repo=load_repository(output)
-    actual_elements={i:e["type"] for i,e in repo.objects.items()}
+    def semantic_type(e):
+        if e["type"]=="Junction":
+            mode=(e.get("properties") or {}).get("junctionType")
+            if mode=="and":return "AndJunction"
+            if mode=="or":return "OrJunction"
+        return e["type"]
+    actual_elements={i:(semantic_type(e) if expected_elements.get(i) in {"AndJunction","OrJunction"} else e["type"]) for i,e in repo.objects.items()}
     actual_edges={i:(e["type"],e["source"],e["target"]) for i,e in repo.relationships.items()}
     errors=Counter(i.code for i in validate(repo) if i.severity=="error")
     warnings=Counter(i.code for i in validate(repo) if i.severity=="warning")
@@ -51,9 +57,10 @@ def evaluate(model, path, output):
             "relationship_types":dict(Counter(x[0] for x in expected_edges.values())),
             "views_not_imported":manifest["unimported_view_count"],
             "organizations_not_imported":manifest["unimported_organization_count"],
+            "normalized_junction_count":len(manifest["normalized_junctions"]),
             "validation_errors_by_code":dict(errors),"validation_warnings_by_code":dict(warnings),
             "import_and_validation_seconds":elapsed,
-            "scope":"identity, type, relationship endpoint preservation; not lossless diagram exchange"}
+            "scope":"identity, semantic type (And/Or Junction normalized to Junction plus kind), relationship endpoint preservation; not lossless diagram exchange"}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

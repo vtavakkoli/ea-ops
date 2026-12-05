@@ -35,6 +35,9 @@ def props(node,definitions):
             result[key]=values[0] if len(values)==1 else values
     return result
 
+def canonical_element_type(typ):
+    return "Junction" if typ in {"AndJunction", "OrJunction"} else typ
+
 def import_exchange(source,output):
     source,output=Path(source),Path(output)
     if output.exists():
@@ -46,7 +49,7 @@ def import_exchange(source,output):
     for group in children(root,"propertyDefinitions"):
         for d in children(group,"propertyDefinition"):
             definitions[d.get("identifier")]=label(d,"name")
-    objects=[]; edges=[]; ids=set(); unnamed=[]
+    objects=[]; edges=[]; ids=set(); unnamed=[]; normalized_junctions=[]
     for group,kind,records in [("elements","element",objects),("relationships","relationship",edges)]:
         for parent in children(root,group):
             for item in children(parent,kind):
@@ -66,6 +69,11 @@ def import_exchange(source,output):
                 properties=props(item,definitions)
                 if kind=="relationship" and attr(item,"accessType"):
                     properties["accessType"]=attr(item,"accessType").lower()
+                if kind=="element" and record["type"] in {"AndJunction","OrJunction"}:
+                    original=record["type"]
+                    record["type"]=canonical_element_type(original)
+                    properties["junctionType"]="and" if original=="AndJunction" else "or"
+                    normalized_junctions.append({"id":oid,"source_type":original,"target_type":"Junction","junctionType":properties["junctionType"]})
                 if properties: record["properties"]=properties
                 records.append(record)
     if not objects:
@@ -83,6 +91,7 @@ def import_exchange(source,output):
               "input_elements":len(objects),"output_elements":len(repo.objects),
               "input_relationships":len(edges),"output_relationships":len(repo.relationships),
               "unnamed_elements_using_id":unnamed,"property_definitions":definitions,
+              "normalized_junctions":normalized_junctions,
               "unimported_view_count":sum(local(x.tag)=="view" for x in root.iter()),
               "unimported_organization_count":sum(local(x.tag)=="organizations" for x in root.iter()),
               "issues":issues,"scope":"semantic inventory only; no lossless exchange or schema conformance claim"}

@@ -15,6 +15,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import tarfile
 import time
 from benchmarks.generate_model import generate_repository
 from benchmarks.heterogeneous import generate
@@ -57,8 +58,14 @@ def main():
             w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp);old=tmp/"legacy"
-        subprocess.run(["git","clone","--quiet","--no-checkout","--local",str(root),str(old)],check=True)
-        subprocess.run(["git","-C",str(old),"checkout","--quiet","--detach",LEGACY],check=True)
+        # Read only the pinned source tree; no local clone or ownership-sensitive .git transport.
+        old.mkdir()
+        archive=tmp/"legacy-source.tar"
+        with archive.open("wb") as stream:
+            subprocess.run(["git","-c",f"safe.directory={root}","-C",str(root),"archive","--format=tar",LEGACY,"src"],stdout=stream,check=True)
+        with tarfile.open(archive) as source:
+            source.extractall(old,filter="data")
+        if not (old/"src"/"eaops"/"core.py").is_file():raise RuntimeError("legacy source archive is incomplete")
         for size in a.sizes:
             for family in ("association","heterogeneous"):
                 model=tmp/f"{family}-{size}"

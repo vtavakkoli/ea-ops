@@ -1,0 +1,46 @@
+name: Publish research software release
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Exact tested source commit (40-character SHA)
+        required: true
+      release_tag:
+        description: New immutable release tag, e.g. v0.4.0
+        required: true
+        default: v0.4.0
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Validate release input and prepare source archive
+        env:
+          SOURCE: ${{ inputs.source_commit }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$TAG" =~ ^v0\.4\.0(-[a-zA-Z0-9.-]+)?$ ]]
+          git cat-file -e "$SOURCE^{commit}"
+          git merge-base --is-ancestor "$SOURCE" origin/main
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists; choose a fresh release tag." >&2
+            exit 1
+          fi
+          git archive --prefix=ea-ops-0.4.0/ --format=zip -o ea-ops-source.zip "$SOURCE"
+          sha256sum ea-ops-source.zip > SHA256SUMS.txt
+          printf 'Source commit: %s\nVersion: 0.4.0\nSee the repository research protocol and license. No software DOI is claimed until issued by an archive.\n' "$SOURCE" > release-notes.txt
+      - name: Publish new immutable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.source_commit }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release create "$TAG" --target "$SOURCE" --title "EA-Ops 0.4.0" --notes-file release-notes.txt ea-ops-source.zip SHA256SUMS.txt

@@ -1,6 +1,6 @@
 {
   "title": "EA-Ops: Git-native enterprise architecture repository validation",
-  "description": "Open-source implementation and reproducible engineering evaluation of EA repository validation. The associated preprint is available under DOI 10.48550/arXiv.2609.30593. A future evaluation by the City of Vienna (Wien Digital, MA 01) is planned; no completed organizational study or separate software-release DOI is claimed.",
+  "description": "Open-source Git-native enterprise architecture repository validation, semantic impact analysis, data conversion and reproducible research tooling. The associated preprint is available under DOI 10.48550/arXiv.2609.30593. No completed organizational effectiveness study is claimed.",
   "upload_type": "software",
   "creators": [
     {
