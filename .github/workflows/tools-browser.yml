@@ -1,0 +1,35 @@
+name: Architecture tools browser tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'docs/tools.html'
+      - 'tests/**'
+      - '.github/workflows/tools-browser.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -e .
+      - run: npm install --prefix /tmp/eaops-browser playwright@1.51.1
+      - run: /tmp/eaops-browser/node_modules/.bin/playwright install --with-deps chromium
+      - run: eaops build . --output /tmp/eaops-site
+      - run: eaops tools . --output /tmp/eaops-site/tools.html
+      - run: NODE_PATH=/tmp/eaops-browser/node_modules node tests/tools_browser_smoke.cjs /tmp/eaops-site/tools.html
+      - run: |
+          python -m zipfile -t /tmp/eaops-browser-converted.zip
+          python -m zipfile -e /tmp/eaops-browser-converted.zip /tmp/eaops-browser-converted
+          eaops validate /tmp/eaops-browser-converted
