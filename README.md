@@ -8,6 +8,8 @@ EA-Ops brings the operating model of modern engineering to Enterprise Architectu
 
 > **Model → Validate → Review → Govern → Publish**
 
+[Product website](https://vtavakkoli.github.io/ea-ops/) · [Architecture portal](https://vtavakkoli.github.io/ea-ops/portal.html) · [Data converter and reports](https://vtavakkoli.github.io/ea-ops/tools.html)
+
 ## A workspace for everyday architecture
 
 **Python 3.10+ · PyYAML · YAML models · Vanilla JavaScript · SVG · GitHub Actions**
