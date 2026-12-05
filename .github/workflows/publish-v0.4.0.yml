@@ -1,0 +1,46 @@
+name: Publish EA-Ops v0.4.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/release-requests/v0.4.0.json'
+permissions:
+  contents: write
+concurrency:
+  group: publish-eaops-v0-4-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate release request and prepare source bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SOURCE=$(jq -er '.source_commit' .github/release-requests/v0.4.0.json)
+          TAG=$(jq -er '.tag' .github/release-requests/v0.4.0.json)
+          [[ "$SOURCE" == '3b3cff924cbd7943a5e6784f64240983c5451ee9' ]]
+          [[ "$TAG" == 'v0.4.0' ]]
+          git cat-file -e "$SOURCE^{commit}"
+          git merge-base --is-ancestor "$SOURCE" origin/main
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "Tag already exists. Refusing to replace an existing release." >&2
+            exit 1
+          fi
+          git show "$SOURCE:src/eaops/__init__.py" | grep -Fx '__version__ = "0.4.0"'
+          git archive --prefix=ea-ops-0.4.0/ --format=zip -o ea-ops-source.zip "$SOURCE"
+          sha256sum ea-ops-source.zip > SHA256SUMS.txt
+          echo "SOURCE=$SOURCE" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" --target "$SOURCE" --title "EA-Ops 0.4.0" --notes-file .github/release-requests/v0.4.0.md --latest ea-ops-source.zip SHA256SUMS.txt
+          gh release view "$TAG" --json url,tagName,isDraft,isPrerelease,targetCommitish,assets
