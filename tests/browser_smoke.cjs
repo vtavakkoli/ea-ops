@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const { chromium } = require('playwright');
 (async () => {
-  const html = fs.readFileSync(process.argv[2] || 'docs/index.html');
+  const html = fs.readFileSync(process.argv[2] || 'docs/portal.html');
   const server = http.createServer((req, res) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(html); });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   let browser;

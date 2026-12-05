@@ -4,7 +4,10 @@ on:
     branches: [main]
     paths:
       - 'src/**'
-      - 'docs/tools.html'
+      - 'docs/**'
+      - 'index.html'
+      - 'portal.html'
+      - 'tools.html'
       - 'tests/**'
       - '.github/workflows/tools-browser.yml'
   pull_request:
@@ -29,6 +32,8 @@ jobs:
       - run: eaops build . --output /tmp/eaops-site
       - run: eaops tools . --output /tmp/eaops-site/tools.html
       - run: NODE_PATH=/tmp/eaops-browser/node_modules node tests/tools_browser_smoke.cjs /tmp/eaops-site/tools.html
+      - run: NODE_PATH=/tmp/eaops-browser/node_modules node tests/product_site_browser.cjs .
+      - run: NODE_PATH=/tmp/eaops-browser/node_modules node tests/product_site_browser.cjs docs
       - run: |
           python -m zipfile -t /tmp/eaops-browser-converted.zip
           python -m zipfile -e /tmp/eaops-browser-converted.zip /tmp/eaops-browser-converted

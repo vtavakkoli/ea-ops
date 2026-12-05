@@ -24,6 +24,15 @@ jobs:
       - name: Assemble product website
         run: |
           mv _site/index.html _site/portal.html
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("_site/portal.html")
+          page = p.read_text(encoding="utf-8")
+          marker = '<a href="tools.html"'
+          home = '<a href="index.html" style="display:block;margin:10px 0;padding:12px;border:1px solid #617699;border-radius:8px;color:#fff;text-decoration:none;font-weight:600">← EA-Ops home</a>'
+          assert marker in page
+          p.write_text(page.replace(marker, home + marker, 1), encoding="utf-8")
+          PY
           cp docs/index.html _site/index.html
           mkdir -p _site/assets
           cp docs/assets/ea-ops.svg _site/assets/
