@@ -9,6 +9,7 @@ from .core import changed_object_ids, impact, json_summary, load_repository, met
 from .repository_portal import render_portal
 from .render import render_report
 from .compare import change_impact, compare_repositories
+from .tools_page import render_tools
 
 
 def _print_validation(repo) -> int:
@@ -37,6 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     build = sub.add_parser("build")
     build.add_argument("root", nargs="?", default=".")
     build.add_argument("--output", "-o", default="site")
+    tools = sub.add_parser("tools", help="Build a local browser-based data converter and report viewer")
+    tools.add_argument("root", nargs="?", default=".")
+    tools.add_argument("--output", "-o", default="site/tools.html")
     imp = sub.add_parser("impact")
     imp.add_argument("root", nargs="?", default=".")
     imp.add_argument("--base", default="HEAD~1")
@@ -54,6 +58,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "diff":
         print(json.dumps(compare_repositories(load_repository(args.baseline), load_repository(args.target)), indent=2))
         return 0
+    if args.cmd == "tools":
+        print(render_tools(args.root, args.output)); return 0
     repo = load_repository(args.root)
     if args.cmd == "validate": return _print_validation(repo)
     if args.cmd == "summary":
